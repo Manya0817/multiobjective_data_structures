@@ -229,10 +229,12 @@ public class NDTreeNode
         }
         if (Solution.weaklyDominates(solution,idealPointEstimate)){
             //System.out.println("Ideal dominated -- accept");
-            if (parent != null)
+            if (parent != null) {
                 iteratorAbove.remove(); // detach this node and all subcomponents from tree
-            else 
-                list = new ArrayList<Solution>(MAX_LIST_SIZE+1); // clean this root node
+            } else { 
+                this.list = new ArrayList<Solution>(MAX_LIST_SIZE+1); // clean this root node
+                this.children = null;
+            }
             return true;
         }
         if (Solution.weaklyDominates(idealPointEstimate,solution) || Solution.weaklyDominates(solution,nadirPointEstimate)){ // short-circuit or
